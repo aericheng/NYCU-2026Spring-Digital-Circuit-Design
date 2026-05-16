@@ -23,25 +23,28 @@ module find_median(input clk,
     // ------------------------------------------------------------------
     // Combinational parallel insertion of `seq` into the sorted array.
     // shift_mask is monotonic (0...0 1...1) because s[] is sorted.
+    // ci is declared 6-bit so every comparison with n is width-matched.
     // ------------------------------------------------------------------
     reg [31:0] shift_mask;
     reg [15:0] s_next [0:31];
-    integer ci;
+    reg  [5:0] ci;
+    reg  [4:0] ci_prev;
 
     always @(*) begin
-        for (ci = 0; ci < 32; ci = ci + 1)
-            shift_mask[ci] = (ci < n) && (seq < s[ci]);
+        for (ci = 6'd0; ci < 6'd32; ci = ci + 6'd1)
+            shift_mask[ci[4:0]] = (ci < n) && (seq < s[ci[4:0]]);
 
         s_next[0] = (n == 6'd0 || shift_mask[0]) ? seq : s[0];
-        for (ci = 1; ci < 32; ci = ci + 1) begin
+        for (ci = 6'd1; ci < 6'd32; ci = ci + 6'd1) begin
+            ci_prev = ci[4:0] - 5'd1;
             if (ci > n)
-                s_next[ci] = s[ci];
-            else if (shift_mask[ci-1])
-                s_next[ci] = s[ci-1];
-            else if (shift_mask[ci] || ci == n)
-                s_next[ci] = seq;
+                s_next[ci[4:0]] = s[ci[4:0]];
+            else if (shift_mask[ci_prev])
+                s_next[ci[4:0]] = s[ci_prev];
+            else if (shift_mask[ci[4:0]] || ci == n)
+                s_next[ci[4:0]] = seq;
             else
-                s_next[ci] = s[ci];
+                s_next[ci[4:0]] = s[ci[4:0]];
         end
     end
 
@@ -50,13 +53,16 @@ module find_median(input clk,
     // ------------------------------------------------------------------
     wire  [4:0] mid_hi    = n[5:1];
     wire  [4:0] mid_lo    = mid_hi - 5'd1;
+    /* verilator lint_off UNUSEDSIGNAL */
+    // avg_sum[0] is the divide-by-2 remainder we intentionally discard.
     wire [16:0] avg_sum   = {1'b0, s[mid_lo]} + {1'b0, s[mid_hi]};
+    /* verilator lint_on UNUSEDSIGNAL */
     wire [15:0] median_cb = n[0] ? s[mid_hi] : avg_sum[16:1];
 
     // ------------------------------------------------------------------
     // Top-level FSM.
     // ------------------------------------------------------------------
-    integer si;
+    reg [5:0] si;
     always @(posedge clk) begin
         if (reset) begin
             state      <= IDLE;
@@ -76,8 +82,8 @@ module find_median(input clk,
                 end
                 READ: begin
                     if (data_valid) begin
-                        for (si = 0; si < 32; si = si + 1)
-                            s[si] <= s_next[si];
+                        for (si = 6'd0; si < 6'd32; si = si + 6'd1)
+                            s[si[4:0]] <= s_next[si[4:0]];
                         n <= n + 6'd1;
                     end
                     else begin

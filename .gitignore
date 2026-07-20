@@ -1,0 +1,10 @@
+obj_dir/
+waveform.vcd
+*.vcd
+*.out
+*.vvp
+*.stackdump
+.claude/
+
+# TA-distributed grading packages (kept out of public repo)
+HW*/hw*_demo/

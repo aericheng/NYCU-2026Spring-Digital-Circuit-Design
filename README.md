@@ -36,7 +36,9 @@ Icarus Verilog 模擬與 Verilator lint 檢查。
 
 This course repository did not previously have a top-level README; the topic
 summaries above were derived directly from the Verilog source, its inline
-comments, and HW1's own README (the only assignment that had one). Do not
-upload testbench files as homework submissions — only the module file(s) the
-spec asks for (see `HW3/find_median.v` for the module the grader expects).
-Commit history has been preserved from the original repository.
+comments, and HW1's own README. HW2, HW3, and HW4 now each have their own
+README as well (module interface, file listing, how to simulate), added the
+same way — from source and testbench content only. Do not upload testbench
+files as homework submissions — only the module file(s) the spec asks for
+(see `HW3/find_median.v` for the module the grader expects). Commit history
+has been preserved from the original repository.

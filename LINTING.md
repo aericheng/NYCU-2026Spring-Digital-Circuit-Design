@@ -1,4 +1,4 @@
-# Digital Circuit Design — homework repo
+# Linting and submission checks
 
 ## Grading environment vs local environment
 
@@ -12,7 +12,7 @@
 
 ## Required pre-submission check
 
-Before declaring any Verilog homework "done" or recommending submission:
+Before submitting any Verilog homework:
 
 1. Run `.\lint.ps1 <path-to-.v>` from the repo root.
 2. It must print `OK: ... clean under verilator --lint-only -Wall.`

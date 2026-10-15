@@ -27,4 +27,4 @@ iverilog -o hw2 conv.v conv_tb.v && vvp hw2
 
 Prints PASS/FAIL per case and a final pass/fail count to stdout (no
 waveform dump). Lint check against the TA's grading tool, per
-[CLAUDE.md](../CLAUDE.md): `.\lint.ps1 HW2\conv.v -Top conv`.
+[LINTING.md](../LINTING.md): `.\lint.ps1 HW2\conv.v -Top conv`.

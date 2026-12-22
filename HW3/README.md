@@ -17,7 +17,6 @@ two middle values for an even count, the middle value for an odd count.
 | `find_median.v` | FSM + insertion-sort median module — per [LINTING.md](../LINTING.md), the only file submitted to the grader |
 | `hw3_tb.v` | provided single-sequence testbench (n=7) |
 | `hw3_ext_tb.v` | extended self-checking testbench, 17 cases (n=1, n=2 edge values incl. 0xFFFF duplicates, n=32 max length, sorted/reverse order, back-to-back re-invocation) |
-| `dcd26_Verilog_HW#3.pdf` | homework spec |
 
 ## Simulation
 

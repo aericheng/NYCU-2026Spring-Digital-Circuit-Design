@@ -31,7 +31,6 @@ module bcd_calc(
 | `bcd_calc.v` | Main BCD calculator module |
 | `hw1_tb.v` | Basic testbench (single test case) |
 | `hw1_more_tb.v` | Extended testbench (multiple test cases) |
-| `dcd25_Verilog_HW#1.pdf` | Homework specification |
 
 ## Simulation
 

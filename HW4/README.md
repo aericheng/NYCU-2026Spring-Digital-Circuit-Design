@@ -22,7 +22,6 @@ write pass finishes.
 | `sim/mem_conv_tb.v` | local self-checking testbench wiring `conv` + `sram` per the spec block diagram, checked against a golden model computed in full 32-bit precision |
 | `sim/sram_spec.v`, `sram_strict.v` | local SRAM variants: a clean deterministic copy of the provided model, and a read-enable-gated version used to confirm `conv.v` doesn't rely on the provided model's always-read behavior |
 | `sim/sram_sat_hi.v`, `sram_sat_lo.v` | SRAM preloaded with all-`+32767` / all-`-32768` inputs, to drive the accumulator into positive/negative saturation |
-| `dcd25_Verilog_HW#4.pdf` | homework spec |
 
 ## Simulation
 

@@ -17,7 +17,6 @@ avoid overflow before saturation.
 |------|-------------|
 | `conv.v` | convolution module |
 | `conv_tb.v` | self-checking testbench, 8 cases incl. positive/negative saturation |
-| `dcd26_Verilog_HW#2.pdf` | homework spec |
 
 ## Simulation
 

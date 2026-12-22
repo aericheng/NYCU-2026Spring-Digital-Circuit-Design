@@ -6,9 +6,8 @@
   / WIDTHTRUNC / many other lint classes. A design that runs fine here can
   still fail the TA's grader.
 - **TA (Linux):** Verilator, typically `verilator --lint-only -Wall` (or
-  `-Wall -Werror` in a build). HW3 was previously graded 0 because of
-  `WIDTHEXPAND` warnings that Icarus silently ignored. See git log for the
-  fix pattern (commit on `find_median.v`).
+  `-Wall -Werror` in a build). It rejects `WIDTHEXPAND` warnings that Icarus
+  silently ignores.
 
 ## Required pre-submission check
 

@@ -25,6 +25,6 @@ iverilog -o hw3 find_median.v hw3_ext_tb.v && vvp hw3
 ```
 
 Both testbenches print PASS/FAIL per case plus a final pass/fail count to
-stdout. Lint check: `.\lint.ps1 HW3\find_median.v -Top find_median` — this is
-the check that previously caught a WIDTHEXPAND grading failure (see
+stdout. Lint check: `.\lint.ps1 HW3\find_median.v -Top find_median`. It
+catches WIDTHEXPAND warnings that Icarus does not report (see
 [LINTING.md](../LINTING.md)).
